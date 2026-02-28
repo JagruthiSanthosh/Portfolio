@@ -1,0 +1,859 @@
+/* =======================================
+   Variables & Theme
+   ======================================= */
+:root {
+    --ruby-red: #5E2750;
+    /* Wine Plum */
+    --ruby-glow: rgba(75, 29, 63, 0.6);
+    /* Mulberry glow */
+    --deep-burgundy: #4B1D3F;
+    /* Deep Mulberry */
+    --deep-black: #2A1B1D;
+    /* Dark Espresso */
+    --gold-accent: #B08D57;
+    /* Antique Gold */
+    --soft-neutral: #EFE3D8;
+    /* Soft Ivory */
+    --text-muted: rgba(239, 227, 216, 0.85);
+    --text-light-muted: rgba(239, 227, 216, 0.65);
+}
+
+/* Typography */
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.letter-spacing-1 {
+    letter-spacing: 1px;
+}
+
+/* Colors & Text */
+.ruby-text {
+    color: var(--ruby-red);
+}
+
+.gold-text {
+    color: var(--gold-accent);
+}
+
+.bg-ruby {
+    background-color: var(--ruby-red);
+}
+
+.bg-gold {
+    background-color: var(--gold-accent);
+}
+
+.bg-neutral {
+    background-color: var(--soft-neutral);
+}
+
+.bg-black {
+    background-color: var(--deep-black);
+}
+
+.bg-dark {
+    background-color: #2A1B1D;
+    /* Dark Espresso */
+}
+
+.bg-soft-ruby {
+    background-color: rgba(94, 39, 80, 0.1);
+    /* Wine Plum tint */
+}
+
+.bg-soft-gold {
+    background-color: rgba(176, 141, 87, 0.1);
+    /* Antique gold tint */
+}
+
+/* Globals */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-light-muted);
+    background-color: var(--soft-neutral);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.text-dark {
+    color: var(--gold-accent) !important;
+}
+
+p,
+.text-muted,
+.lead {
+    color: var(--text-muted) !important;
+}
+
+.text-white {
+    color: var(--soft-neutral) !important;
+}
+
+.py-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+/* =======================================
+   Navigation
+   ======================================= */
+.custom-nav {
+    background: rgba(42, 27, 29, 0.85);
+    /* Dark Espresso */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.15);
+    /* Subtle antique gold border */
+}
+
+.custom-nav .navbar-brand {
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.custom-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.custom-nav .nav-link:hover,
+.custom-nav .nav-link.active {
+    color: var(--gold-accent);
+}
+
+/* Animated Underline */
+.nav-effect::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background-color: var(--ruby-red);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-effect:hover::after,
+.nav-effect.active::after {
+    width: 100%;
+    box-shadow: 0 0 8px var(--ruby-glow);
+}
+
+.custom-toggler {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.custom-toggler:focus {
+    box-shadow: 0 0 0 2px var(--ruby-red);
+}
+
+.custom-toggler .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* =======================================
+   Hero Section
+   ======================================= */
+.hero-section {
+    background: linear-gradient(135deg, var(--deep-burgundy), var(--deep-black));
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle texture and gradient overlay */
+    background: radial-gradient(circle at top right, rgba(75, 29, 63, 0.3), transparent 50%),
+        /* Mulberry */
+        radial-gradient(circle at bottom left, rgba(176, 141, 87, 0.15), transparent 50%);
+    /* Antique Gold */
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: var(--gold-accent);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Profile Image */
+.profile-img-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 0 auto;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s ease;
+}
+
+.glow-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg, var(--ruby-red), var(--gold-accent)) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    z-index: 1;
+    box-shadow: 0 0 30px var(--ruby-glow);
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.profile-img-container:hover .profile-img {
+    transform: rotate(5deg) scale(1.02);
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 20px rgba(176, 141, 87, 0.3), inset 0 0 10px rgba(176, 141, 87, 0.15);
+        /* Gold glow */
+    }
+
+    100% {
+        box-shadow: 0 0 40px rgba(176, 141, 87, 0.6), inset 0 0 20px rgba(176, 141, 87, 0.3);
+    }
+}
+
+/* Button & Micro-Interactions */
+.btn-ruby {
+    background-color: var(--deep-burgundy);
+    color: var(--soft-neutral);
+    border: 2px solid var(--deep-burgundy);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ruby:hover {
+    background-color: transparent;
+    color: var(--ruby-red);
+    border-color: var(--ruby-red);
+    box-shadow: 0 0 15px var(--ruby-glow);
+}
+
+.btn-outline-gold {
+    background-color: transparent;
+    color: var(--gold-accent);
+    border: 2px solid var(--gold-accent);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--gold-accent);
+    color: var(--deep-black);
+    box-shadow: 0 0 15px rgba(176, 141, 87, 0.6);
+}
+
+/* Ripple Effect */
+.ripple-effect .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-anim 600ms linear;
+    background-color: rgba(176, 141, 87, 0.25);
+    /* Gold ripple */
+}
+
+@keyframes ripple-anim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* Section Dividers - Removed for continuous dark theme */
+.section-divider {
+    display: none;
+}
+
+/* Headings */
+.heading-line {
+    width: 60px;
+    height: 3px;
+    background-color: var(--ruby-red);
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.border-bottom-ruby {
+    border-bottom: 2px solid var(--ruby-red);
+}
+
+.border-bottom-gold {
+    border-bottom: 2px solid var(--gold-accent);
+}
+
+/* =======================================
+   Cards & Glassmorphism
+   ======================================= */
+.glass-card {
+    background: rgba(75, 29, 63, 0.05);
+    /* Slight mulberry tint */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(75, 29, 63, 0.2);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(75, 29, 63, 0.15), 0 0 15px var(--ruby-glow);
+    border-color: var(--gold-accent);
+}
+
+.glass-card-dark {
+    background: rgba(75, 29, 63, 0.15);
+    /* Slight mulberry tint on dark */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(75, 29, 63, 0.3);
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card-dark:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(75, 29, 63, 0.2), 0 0 15px var(--ruby-glow);
+    border-color: var(--gold-accent);
+}
+
+.luxury-card {
+    background: rgba(42, 27, 29, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(176, 141, 87, 0.1);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+}
+
+.luxury-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.luxury-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.luxury-card:hover::before {
+    border-color: var(--gold-accent);
+    /* Changed border to Antique Gold */
+    box-shadow: 0 0 15px var(--ruby-glow);
+    /* Kept soft glow */
+}
+
+.icon-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.luxury-card:hover .icon-wrapper {
+    transform: scale(1.1);
+}
+
+/* =======================================
+   Timeline
+   ======================================= */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* =======================================
+   Professional DNA & Stats
+   ======================================= */
+.dna-bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(176, 141, 87, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.5;
+}
+
+.stat-item .progress-line {
+    height: 4px;
+    width: 0;
+    /* Animated in JS */
+    background: var(--gold-accent);
+    margin-top: 10px;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(176, 141, 87, 0.4);
+    transition: width 1.5s ease-out;
+}
+
+.bg-ruby-bar {
+    background: var(--ruby-red) !important;
+    box-shadow: 0 0 8px var(--ruby-glow) !important;
+}
+
+.luxury-bordered {
+    position: relative;
+}
+
+.luxury-bordered::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 1px dashed rgba(176, 141, 87, 0.3);
+    animation: rotateDash 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateDash {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.bg-gradient-gold {
+    background: linear-gradient(90deg, rgba(176, 141, 87, 0.7), var(--gold-accent));
+}
+
+/* =======================================
+   Growth & Progress
+   ======================================= */
+.luxury-progress {
+    height: 10px;
+    background-color: rgba(42, 27, 29, 0.8);
+    /* Dark Espresso replacing grey */
+    border-radius: 5px;
+    overflow: visible;
+}
+
+.custom-progress-bar {
+    border-radius: 5px;
+    position: relative;
+    width: 0;
+    /* Animated */
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border: 3px solid var(--ruby-red);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--ruby-glow);
+}
+
+.bg-gradient-ruby {
+    background: linear-gradient(90deg, var(--deep-burgundy), var(--ruby-red));
+}
+
+/* Quote Generator */
+.quote-bg-icon {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 8rem;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+}
+
+.min-h-120 {
+    min-height: 120px;
+}
+
+.interactive-quote-card {
+    transition: box-shadow 0.3s ease;
+}
+
+.interactive-quote-card:hover {
+    box-shadow: inset 0 0 30px rgba(214, 191, 166, 0.05);
+    /* Champagne Gold */
+}
+
+/* =======================================
+   Values Carousel
+   ======================================= */
+.values-carousel .carousel-indicators {
+    bottom: -40px;
+}
+
+.values-carousel .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    border: none;
+}
+
+.values-carousel .carousel-indicators .active {
+    background-color: var(--ruby-red);
+    box-shadow: 0 0 8px var(--ruby-glow);
+    transform: scale(1.2);
+}
+
+.divider-line {
+    width: 40px;
+    height: 2px;
+}
+
+/* =======================================
+   Footer & Connect Form
+   ======================================= */
+.social-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background-color: var(--gold-accent);
+    color: var(--deep-black);
+    border-color: var(--gold-accent);
+    transform: translateY(-3px);
+}
+
+.custom-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+.custom-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gold-accent);
+    box-shadow: 0 0 10px rgba(176, 141, 87, 0.2);
+    color: white;
+}
+
+.form-group-animated .custom-label {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.custom-input:focus~.custom-label,
+.custom-input:not(:placeholder-shown)~.custom-label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--gold-accent);
+    background-color: #2A1B1D;
+    /* Dark Espresso replaced hardcoded grey */
+    padding: 0 5px;
+}
+
+/* Scroll to Top */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--ruby-red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background-color: var(--gold-accent);
+    color: var(--deep-black);
+    transform: translateY(-5px);
+}
+
+/* =======================================
+   Responsive & Mobile Optimization
+   ======================================= */
+
+/* Tablet & Smaller Laptops (Max Width: 991.98px) */
+@media (max-width: 991.98px) {
+    .custom-nav {
+        background: rgba(17, 17, 17, 0.98);
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .timeline::before {
+        left: 0;
+    }
+
+    .timeline-dot {
+        left: -37px;
+    }
+
+    .timeline-content {
+        margin-left: 15px;
+    }
+
+    .stats-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .stat-item {
+        width: 48%;
+    }
+}
+
+/* Strict Mobile (Max Width: 767.98px) */
+@media (max-width: 767.98px) {
+    :root {
+        --py-section: 4rem;
+    }
+
+    .py-6 {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Fix Carousel Overlap & Sizing on Mobile */
+    .carousel-item .glass-card-dark {
+        padding: 1.5rem !important;
+        margin: 0 10px;
+    }
+
+    .values-carousel .carousel-indicators {
+        bottom: -25px;
+    }
+
+    .section-heading h2 {
+        font-size: 2rem;
+    }
+
+    /* Stack Personality block & ensure Radar Chart scales */
+    .stat-item {
+        width: 100%;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .chart-container {
+        padding: 1rem;
+    }
+
+    #dnaChart {
+        max-height: 250px;
+    }
+
+    /* Shrink footer elements */
+    .footer-section h2 {
+        font-size: 2rem;
+    }
+
+    .social-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .contact-form-container {
+        padding: 1.5rem !important;
+        margin-top: 2rem;
+    }
+
+    /* Adjust strengths grid */
+    .row.g-4>[class*="col-"] {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Smallest Devices (Max Width: 575.98px) */
+@media (max-width: 575.98px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .timeline-content h4 {
+        font-size: 1.1rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.9rem;
+    }
+}
